@@ -1,0 +1,144 @@
+<header class="site-header">
+  <div class="header-inner">
+    <strong class="brand">Student Management System</strong>
+    <div class="menu-search">
+      <input type="search" placeholder="Search sections..." aria-label="Search sections"
+        [(ngModel)]="menuQuery" (focus)="menuOpen = true" (input)="menuOpen = true"
+        (keydown.escape)="menuOpen = false"
+        (keydown.enter)="matchingSections.length && goTo(matchingSections[0].id)">
+      @if (menuOpen && menuQuery.trim()) {
+        <div class="menu-results">
+          @for (section of matchingSections; track section.id) {
+            <button type="button" (click)="goTo(section.id)">{{ section.label }}</button>
+          } @empty {
+            <span>No matching sections</span>
+          }
+        </div>
+      }
+    </div>
+    <nav aria-label="Section navigation">
+      @for (section of sections; track section.id) {
+        <button type="button" (click)="goTo(section.id)">{{ section.label }}</button>
+      }
+    </nav>
+  </div>
+</header>
+<main>
+  @if (message) { <p class="notice" role="status">{{ message }}</p> }
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+    <section id="dashboard">
+      <h2>Student Dashboard</h2>
+      <div class="stats">
+        <article><h3>Total Students</h3><p>{{ service.total() }}</p></article>
+        <article><h3>Passed Students</h3><p>{{ service.passed() }}</p></article>
+        <article><h3>Failed Students</h3><p>{{ service.failed() }}</p></article>
+        <article><h3>Verified Students</h3><p>{{ service.verified() }}</p></article>
+      </div>
+    </section>
+    <section id="registration">
+      <h2>Student Registration</h2>
+      <form #registration="ngForm" (ngSubmit)="addStudent()">
+        <label>Roll Number
+          <input type="number" name="rollNumber" min="1" step="1" required [(ngModel)]="form.rollNumber">
+        </label>
+        <label>Student Name
+          <input type="text" name="studentName" required [(ngModel)]="form.studentName">
+        </label>
+        @for (subject of subjects; track subject.key) {
+          <label>{{ subject.label }} Marks
+            <input type="number" [name]="subject.key" min="0" max="100" step="1" required [(ngModel)]="form[subject.key]">
+          </label>
+        }
+        <label>Teacher Verification
+          <select name="verified" [(ngModel)]="form.verified">
+            <option [ngValue]="false">Not Verified</option>
+            <option [ngValue]="true">Verified</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" [disabled]="registration.invalid">Add Student</button>
+          <button type="button" class="secondary" (click)="clearForm(); registration.resetForm(form)">Clear Form</button>
+        </div>
+      </form>
+    </section>
+    <section id="search">
+      <h2>Search Student</h2>
+      <form (ngSubmit)="search()">
+        <label>Roll Number
+          <input type="number" name="searchRoll" min="1" step="1" required placeholder="Enter roll number" [(ngModel)]="searchRoll">
+        </label>
+        <div class="actions">
+          <button type="submit">Search Student</button>
+          <button type="button" class="secondary" (click)="clearSearch()">Clear Search</button>
+        </div>
+      </form>
+      @if (searchedRoll !== null) {
+        @if (service.find(searchedRoll); as student) {
+          <p>{{ student.studentName }} — {{ student.result }} — {{ student.percentage.toFixed(2) }}%</p>
+          <button type="button" (click)="goTo('records')">View Student Records</button>
+        }
+      }
+    </section>
+    @if (edit; as student) {
+      <section id="edit-marks">
+        <h2>Update Student Marks</h2>
+        <form #updateForm="ngForm" (ngSubmit)="saveEdit()">
+          <label>Roll Number <input [value]="student.rollNumber" readonly></label>
+          <label>Student Name <input [value]="student.studentName" readonly></label>
+          @for (subject of subjects; track subject.key) {
+            <label>{{ subject.label }} Marks
+              <input type="number" [name]="subject.key" min="0" max="100" step="1" required [(ngModel)]="student[subject.key]">
+            </label>
+          }
+          <div class="actions">
+            <button type="submit" [disabled]="updateForm.invalid">Save Updated Marks</button>
+            <button type="button" class="secondary" (click)="edit = null; error = ''">Cancel</button>
+          </div>
+        </form>
+      </section>
+    }
+    <section id="records">
+      <h2>Student Records</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Roll Number</th><th>Student Name</th>
+            @for (subject of subjects; track subject.key) { <th>{{ subject.label }}</th> }
+            <th>Total</th><th>Percentage</th><th>Result</th><th>Verified</th><th>Rank</th><th>Actions</th>
+          </tr></thead>
+          <tbody>
+            @for (student of service.students(); track student.rollNumber) {
+              <tr>
+                <td>{{ student.rollNumber }}</td><td>{{ student.studentName }}</td>
+                @for (subject of subjects; track subject.key) { <td>{{ student[subject.key] }}</td> }
+                <td>{{ student.total }}</td><td>{{ student.percentage.toFixed(2) }}%</td>
+                <td>{{ student.result }}</td><td>{{ student.verified ? 'Yes' : 'No' }}</td><td>{{ student.rank }}</td>
+                <td><div class="actions">
+                  <button type="button" (click)="openEdit(student.rollNumber)">Update Marks</button>
+                  <button type="button" class="verify" (click)="toggle(student.rollNumber)">{{ student.verified ? 'Unverify' : 'Verify' }}</button>
+                  <button type="button" class="danger" (click)="remove(student.rollNumber)">Delete</button>
+                </div></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="13">No student records available.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rankings">
+      <h2>Student Rankings</h2>
+      @if (service.rankings().length === 0) {
+        <p>No verified students who passed are available for ranking.</p>
+      } @else {
+        <ol>
+          @for (student of service.rankings(); track student.rollNumber) {
+            <li>Rank {{ student.rank }} — {{ student.studentName }} ({{ student.total }}/500)</li>
+          }
+        </ol>
+        <p>Only verified students who pass all subjects receive a rank.</p>
+      }
+    </section>
+</main>
+<footer>Student Management System</footer>
