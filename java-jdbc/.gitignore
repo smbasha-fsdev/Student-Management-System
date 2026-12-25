@@ -1,0 +1,9 @@
+# Local database credentials
+db.properties
+
+# Compiled Java files
+bin/
+*.class
+
+# Eclipse workspace settings
+.settings/
