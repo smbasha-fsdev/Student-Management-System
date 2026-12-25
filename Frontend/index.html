@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Student Management System</h1>
+        <p>Manage student records, marks, results and rankings.</p>
+    </header>
+
+    <!-- Navigation Section -->
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#registration">Add Student</a>
+        <a href="#search-student">Search Student</a>
+        <a href="#student-records">Student Records</a>
+    </nav>
+
+    <main>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+            <h2>Student Dashboard</h2>
+
+            <article>
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </article>
+
+            <article>
+                <h3>Passed Students</h3>
+                <p id="passedStudents">0</p>
+            </article>
+
+            <article>
+                <h3>Failed Students</h3>
+                <p id="failedStudents">0</p>
+            </article>
+
+            <article>
+                <h3>Verified Students</h3>
+                <p id="verifiedStudents">0</p>
+            </article>
+        </section>
+
+        <!-- Student Registration Section -->
+        <section id="registration">
+            <h2>Student Registration</h2>
+
+            <form id="studentForm">
+
+                <label for="rollNumber">Roll Number</label>
+                <input type="number" id="rollNumber"
+                       name="rollNumber" min="1" required>
+
+                <br><br>
+
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName"
+                       name="studentName" required>
+
+                <br><br>
+
+                <label for="javaMarks">Java Marks</label>
+                <input type="number" id="javaMarks"
+                       name="javaMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="pythonMarks">Python Marks</label>
+                <input type="number" id="pythonMarks"
+                       name="pythonMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="sqlMarks">SQL Marks</label>
+                <input type="number" id="sqlMarks"
+                       name="sqlMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="htmlMarks">HTML Marks</label>
+                <input type="number" id="htmlMarks"
+                       name="htmlMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="cssMarks">CSS Marks</label>
+                <input type="number" id="cssMarks"
+                       name="cssMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="verified">Teacher Verification</label>
+                <select id="verified" name="verified" required>
+                    <option value="0">Not Verified</option>
+                    <option value="1">Verified</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Add Student</button>
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+
+        <!-- Search Student Section -->
+        <section id="search-student">
+            <h2>Search Student</h2>
+
+            <form id="searchForm">
+
+                <label for="searchRollNumber">Roll Number</label>
+                <input type="number" id="searchRollNumber"
+                       name="searchRollNumber" min="1"
+                       placeholder="Enter roll number" required>
+
+                <br><br>
+
+                <button type="submit">Search Student</button>
+                <button type="reset" id="clearSearch">Clear Search</button>
+
+            </form>
+
+            <p id="searchMessage" aria-live="polite"></p>
+        </section>
+
+        <!-- Update Student Marks Section -->
+        <section id="update-marks" hidden>
+            <h2>Update Student Marks</h2>
+
+            <form id="updateForm">
+
+                <label for="updateRollNumber">Roll Number</label>
+                <input type="number" id="updateRollNumber"
+                       name="updateRollNumber" readonly required>
+
+                <br><br>
+
+                <label for="updateStudentName">Student Name</label>
+                <input type="text" id="updateStudentName"
+                       name="updateStudentName" readonly required>
+
+                <br><br>
+
+                <label for="updateJavaMarks">Java Marks</label>
+                <input type="number" id="updateJavaMarks"
+                       name="updateJavaMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="updatePythonMarks">Python Marks</label>
+                <input type="number" id="updatePythonMarks"
+                       name="updatePythonMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="updateSqlMarks">SQL Marks</label>
+                <input type="number" id="updateSqlMarks"
+                       name="updateSqlMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="updateHtmlMarks">HTML Marks</label>
+                <input type="number" id="updateHtmlMarks"
+                       name="updateHtmlMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <label for="updateCssMarks">CSS Marks</label>
+                <input type="number" id="updateCssMarks"
+                       name="updateCssMarks" min="0" max="100" required>
+
+                <br><br>
+
+                <button type="submit">Save Updated Marks</button>
+                <button type="button" id="cancelUpdate">Cancel</button>
+
+            </form>
+        </section>
+
+        <!-- Student Records Section -->
+        <section id="student-records">
+            <h2>Student Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Java</th>
+                        <th>Python</th>
+                        <th>SQL</th>
+                        <th>HTML</th>
+                        <th>CSS</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Result</th>
+                        <th>Verified</th>
+                        <th>Rank</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+                    <tr>
+                        <td colspan="13">No student records available.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>Student Management System</p>
+    </footer>
+
+</body>
+</html>

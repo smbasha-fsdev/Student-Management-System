@@ -1,0 +1,397 @@
+/* ==============================
+   Global Styles
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* ==============================
+   Header
+============================== */
+
+header {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 16px;
+    color: #dbeafe;
+}
+
+/* ==============================
+   Navigation
+============================== */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #172554;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: #2563eb;
+}
+
+/* ==============================
+   Main Content
+============================== */
+
+main {
+    width: 95%;
+    max-width: 1400px;
+    margin: 25px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    color: #1e3a8a;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   Dashboard Cards
+============================== */
+
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+#dashboard h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+#dashboard article {
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 10px;
+    background-color: #dbeafe;
+    border: 1px solid #bfdbfe;
+}
+
+#dashboard article h3 {
+    font-size: 16px;
+}
+
+#dashboard article p {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#dashboard article:nth-of-type(2) {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+#dashboard article:nth-of-type(3) {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+#dashboard article:nth-of-type(4) {
+    background-color: #f3e8ff;
+    border-color: #d8b4fe;
+    color: #6b21a8;
+}
+
+/* ==============================
+   Student Registration Form
+============================== */
+
+#studentForm {
+    max-width: 600px;
+}
+
+#studentForm label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#studentForm input,
+#studentForm select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+}
+
+#studentForm input:focus,
+#studentForm select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+button[type="reset"] {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    margin-left: 5px;
+}
+
+button[type="reset"]:hover {
+    background-color: #cbd5e1;
+}
+
+/* ==============================
+   Student Records Table
+============================== */
+
+#student-records {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+}
+
+th {
+    background-color: #1e3a8a;
+    color: white;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+/* ==============================
+   Footer
+============================== */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ==============================
+   Tablet Responsive Design
+============================== */
+
+@media (max-width: 900px) {
+    #dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==============================
+   Mobile Responsive Design
+============================== */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    main {
+        width: 95%;
+    }
+}
+
+/* ==============================
+   Student Record Action Buttons
+============================== */
+
+.verify-button {
+    background-color: #16a34a;
+    color: white;
+    padding: 8px 12px;
+    margin: 3px;
+    white-space: nowrap;
+}
+
+.verify-button:hover {
+    background-color: #15803d;
+}
+
+.delete-button {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 12px;
+    margin: 3px;
+    white-space: nowrap;
+}
+
+.delete-button:hover {
+    background-color: #b91c1c;
+}
+
+/* ==============================
+   Search and Update Forms
+============================== */
+
+#searchForm,
+#updateForm {
+    max-width: 600px;
+}
+
+#searchForm label,
+#updateForm label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#searchForm input,
+#updateForm input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+}
+
+#searchForm input:focus,
+#updateForm input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+/* Read-only fields */
+
+#updateForm input[readonly] {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+/* Clear Search and Cancel Buttons */
+
+#clearSearch,
+#cancelUpdate {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    margin-left: 5px;
+}
+
+#clearSearch:hover,
+#cancelUpdate:hover {
+    background-color: #cbd5e1;
+}
+
+/* Search Message */
+
+#searchMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+/* Highlight the searched student */
+
+tbody tr.searched-student {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Update Marks Button */
+
+.update-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    margin: 3px;
+    white-space: nowrap;
+}
+
+.update-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Keep the update section hidden until needed */
+
+#update-marks[hidden] {
+    display: none;
+}
