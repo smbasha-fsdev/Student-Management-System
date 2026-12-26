@@ -14,7 +14,7 @@ INSERT INTO students
     verified
 )
 VALUES
-(101, 'Basha', 98, 65, 89, 36, 45, TRUE),
+(101, 'Ram', 98, 65, 89, 36, 45, TRUE),
 (104, 'Rahul', 89, 98, 95, 96, 69, TRUE);
 
 -- Display all student records
